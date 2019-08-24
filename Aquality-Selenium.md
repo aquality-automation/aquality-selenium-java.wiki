@@ -1,1 +1,0 @@
-https://github.com/aquality-automation/aquality-selenium-java/blob/master/Documentation.en.md
