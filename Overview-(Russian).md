@@ -48,25 +48,25 @@ Aquality Selenium является надстройкой над инструм�
 
 ### 2. CONFIGURATIONS
 
-Aquality Selenium предоставляет пользователю гибкие возможности по конфигурации запусков путём предоставления к редактированию конфигурационного файла [settings.json](./src/main/resources/settings.json)
+Aquality Selenium предоставляет пользователю гибкие возможности по конфигурации запусков путём предоставления к редактированию конфигурационного файла [settings.json](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/main/resources/settings.json)
 Большинство настроек понятны без дополнительных объяснений, но основные моменты обозначены ниже в данном разделе.
 Также существует возможность использования Aquality Selenium реализовав собственные классы конфигурации.
 
 ### 2.1. SETTINGS
 
-Работа с решением подразумевает использование [settings.json](./src/main/resources/settings.json) или его измененных копий для запуска тестов.
-Если вы работаете в директории /src/`test`, то для начала работы скопируйте файл [settings.json](./src/main/resources/settings.json) в директорию `/src/test/resources`.
+Работа с решением подразумевает использование [settings.json](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/main/resources/settings.json) или его измененных копий для запуска тестов.
+Если вы работаете в директории /src/`test`, то для начала работы скопируйте файл [settings.json](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/main/resources/settings.json) в директорию `/src/test/resources`.
 
 По умолчанию у вас есть возможность вносить любые желаемые изменения в settings файл.
 Но также можно создать несколько копий settings файла для единовременного хранения нескольких конфигураций, отличающихся какими-либо параметрами.
 При этом создавать данные файлы необходимо в директории 'main/resources' или 'test/resources' в зависимости от того, где вы планируете работать с библиотекой (в main или test). 
 Как правило это удобно, когда есть необходимость выполнять запуск тестов на различных операционных системах, машинах, браузерах и т.п.
-Например, в настоящее время команда разработчиков Aquality Selenium использует две конфигурации [settings.json](./src/main/resources/settings.json) и [settings.local.json](./src/test/resources/settings.local.json) для выполнения запусков в локальном docker Circle CI и на персональной инфраструктуре.
+Например, в настоящее время команда разработчиков Aquality Selenium использует две конфигурации [settings.json](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/main/resources/settings.json) и [settings.local.json](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/test/resources/settings.local.json) для выполнения запусков в локальном docker Circle CI и на персональной инфраструктуре.
 Для того, чтобы удобно управлять тем, какой конфигурационный файл необходимо использовать можно установить переменную окружения с именем profile и присвоить ей желаемое значение (например, local).
 В случае запуска при помощи Maven команда запуска может выглядеть так: `clean test -Dprofile=local`.
-По умолчанию во время запусков используется [settings.json](./src/main/resources/settings.json).
+По умолчанию во время запусков используется [settings.json](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/main/resources/settings.json).
 
-Любой параметр [settings.json](./src/main/resources/settings.json) может быть также переопределен через переменную окружения.
+Любой параметр [settings.json](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/main/resources/settings.json) может быть также переопределен через переменную окружения.
 Для этого необходимо указать jsonPath к параметру в json и его значение. Например:
 `clean test -DdriverSettings.chrome.webDriverVersion=77.0.3865.10`
 
@@ -78,7 +78,7 @@ Settings файл содержит в себе несколько секций, 
 `isRemote` параметр определят будет ли запуск выполняться на той же машине, где выполняется java процесс или использовать удалённый сервер, указанный в параметре `remoteConnectionUrl`.
 
 #### 2.3. DRIVER SETTINGS
-`driverSettings` секция файла [settings.json](./src/main/resources/settings.json) предоставляет возможность устанавливать необходимые capabilities, options или start arguments для web driver.
+`driverSettings` секция файла [settings.json](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/main/resources/settings.json) предоставляет возможность устанавливать необходимые capabilities, options или start arguments для web driver.
 
 Для получения допустимых аргументов и опций обратитесь к официальным источникам от разработчиков браузеров. Например, для chrome: [run-chromium-with-flags](https://www.chromium.org/developers/how-tos/run-chromium-with-flags)
 
@@ -86,9 +86,9 @@ Settings файл содержит в себе несколько секций, 
 
 #### 2.4. TIMEOUTS
 
-[settings.json](./src/main/resources/settings.json) содержит секцию `timeouts`, которая включает в себя набор параметров, связанных с различного рода таймаутами, используемыми в решении.
+[settings.json](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/main/resources/settings.json) содержит секцию `timeouts`, которая включает в себя набор параметров, связанных с различного рода таймаутами, используемыми в решении.
 
-Все параметры данной конфигурации используются для инициализации объекта класса [TimeoutConfiguration](./src/main/java/aquality/selenium/configuration/TimeoutConfiguration.java), доступного впоследствии путем обращения `AqualityServices.getConfiguration().getTimeoutConfiguration()`.
+Все параметры данной конфигурации используются для инициализации объекта класса [TimeoutConfiguration](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/main/java/aquality/selenium/configuration/TimeoutConfiguration.java), доступного впоследствии путем обращения `AqualityServices.getConfiguration().getTimeoutConfiguration()`.
 
 Ниже приводится описание параметров из секции `timeouts` c их назначением:
 
@@ -104,7 +104,7 @@ Settings файл содержит в себе несколько секций, 
 
 #### 2.5 RETRY POLICY
 
-Секция `retry` файла [settings.json](./src/main/resources/settings.json) отвечает за конфигурацию количества попыток выполнения операций над элементом.
+Секция `retry` файла [settings.json](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/main/resources/settings.json) отвечает за конфигурацию количества попыток выполнения операций над элементом.
 Все операции над элементами (нажатия, ввод текста и т.п.) могут быть выполнены повторно в случае неудачи.
 Данная логика заложена в классе [ElementActionRetrier](https://github.com/aquality-automation/aquality-selenium-core-java/blob/master/src/main/java/aquality/selenium/core/utilities/ElementActionRetrier.java) посредством которого выполняются любые операции.
 Параметр `number` означает количество предпринимаемых попыток выполнить операцию прежде чем выбросить исключение.
@@ -118,14 +118,15 @@ Settings файл содержит в себе несколько секций, 
 
 Логирование поддерживается на языках
 
-- [en](./src/main/resources/localization/en.json) - английский
-- [ru](./src/main/resources/localization/ru.json) - русский
+- [en](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/main/resources/localization/en.json) - английский
+- [be](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/main/resources/localization/be.json) - беларусский
+- [ru](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/main/resources/localization/ru.json) - русский
 
-Значение языка логирования устанавливается в параметре [logger.language](./src/main/resources/settings.json).
+Значение языка логирования устанавливается в параметре [logger.language](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/main/resources/settings.json).
 
 #### 2.7. CLOUD USAGE
 
-Для того, чтобы настроить запуск на удалённом сервере Selenium Grid (Selenoid, Zalenium) или на платформах вроде BrowserStack, Saucelabs и т.д., необходимо в конфигурационном файле [settings.json](./src/main/resources/settings.json) установить корректное значение URL для подключения к сервису в параметр `remoteConnectionUrl`, а также убедиться, что параметр `isRemote` равен **true**.
+Для того, чтобы настроить запуск на удалённом сервере Selenium Grid (Selenoid, Zalenium) или на платформах вроде BrowserStack, Saucelabs и т.д., необходимо в конфигурационном файле [settings.json](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/main/resources/settings.json) установить корректное значение URL для подключения к сервису в параметр `remoteConnectionUrl`, а также убедиться, что параметр `isRemote` равен **true**.
 Например, для BrowserStack параметр может иметь вид [https://USERNAME:AUTOMATE_KEY@hub-cloud.browserstack.com/wd/hub](https://USERNAME:AUTOMATE_KEY@hub-cloud.browserstack.com/wd/hub).
 
 #### 2.8. ACTIONS HIGHLIGHTING
@@ -134,7 +135,7 @@ Settings файл содержит в себе несколько секций, 
 
 #### 2.9. ACCESS FROM THE CODE
 
-Доступ к данным из конфигурационного файла обеспечивается посредством обращения к методам экземпляра класса [Configuration](./src/main/java/aquality/selenium/configuration/IConfiguration.java)
+Доступ к данным из конфигурационного файла обеспечивается посредством обращения к методам экземпляра класса [Configuration](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/main/java/aquality/selenium/configuration/IConfiguration.java)
 Например:  
 ```
 AqualityServices.getConfiguration().getBrowserProfile().getBrowserName()
@@ -155,20 +156,20 @@ AqualityServices.getBrowserProfile(); // вернёт текущий набор 
 
 Решение предполагает наличие единственного экземпляра класса `Browser` (содержит поле типа RemoteWebDriver) в рамках одного потока исполнения. Как правило тесты работают с одним экземпляром браузера и данный подход оптимален.
 
-Если вы решаете задачу использования в рамках одного теста несколько браузеров, каждый браузер необходимо создавать в отдельном потоке. С примерами работы в многопоточном режиме можно ознакомиться здесь [BrowserConcurrencyTests.java](./src/test/java/tests/usecases/BrowserConcurrencyTests.java)
+Если вы решаете задачу использования в рамках одного теста несколько браузеров, каждый браузер необходимо создавать в отдельном потоке. С примерами работы в многопоточном режиме можно ознакомиться здесь [BrowserConcurrencyTests.java](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/test/java/tests/usecases/BrowserConcurrencyTests.java)
 
 Если вы используете стандартные средства параллелизации, предоставляемые такими инструментами как TestNG, JUnit и т.п., для каждого потока будет автоматически создан свой экземпляр Browser.
 
 Если вы хотите использовать parallel streams доступных в Java начиная с 8ой версии, необходимо использовать AqualityServices для установки текущей версии Browser, иначе parallel stream создаст по одному новому браузеру на каждый параллельный поток.
-Пример использования parallel streams приводится в [testShouldBePossibleToUseParallelStreams](./src/test/java/tests/usecases/BrowserConcurrencyTests.java).
+Пример использования parallel streams приводится в [testShouldBePossibleToUseParallelStreams](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/test/java/tests/usecases/BrowserConcurrencyTests.java).
 
 #### 3.2. AQUALITY SERVICES
-Класс [AqualityServices](https://github.com/aquality-automation/aquality-selenium-java/blob/Feature/Reference-aquality.selenium.core/src/main/java/aquality/selenium/browser/AqualityServices.java) предоставляет статические методы для доступа к классу Browser и другим утилитам, включённым в данную библиотеку.
+Класс [AqualityServices](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/main/java/aquality/selenium/browser/AqualityServices.java) предоставляет статические методы для доступа к классу Browser и другим утилитам, включённым в данную библиотеку.
 
 Использование AqualityServices потокобезопасно. Внутри AqualityServices используют DI контейнер Guice.
 
-Вы можете переопределить реализацию любого из сервисов в классе, отнаследованом от [BrowserModule](https://github.com/aquality-automation/aquality-selenium-java/blob/Feature/Reference-aquality.selenium.core/src/main/java/aquality/selenium/browser/BrowserModule.java), и затем проинициализировать AqualityServices в коде, используя метод ```AqualityServices.initInjector(customModule)```. 
-Пример использования своей реализации модуля тут: [BrowserFactoryTests](https://github.com/aquality-automation/aquality-selenium-java/blob/Feature/Reference-aquality.selenium.core/src/test/java/tests/usecases/BrowserFactoryTests.java)
+Вы можете переопределить реализацию любого из сервисов в классе, отнаследованом от [BrowserModule](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/main/java/aquality/selenium/browser/BrowserModule.java), и затем проинициализировать AqualityServices в коде, используя метод ```AqualityServices.initInjector(customModule)```. 
+Пример использования своей реализации модуля тут: [BrowserFactoryTests](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/test/java/tests/usecases/BrowserFactoryTests.java)
 
 #### 3.3. BROWSER FACTORY
 
@@ -184,13 +185,13 @@ Browser browser = AqualityServices.getBrowser()
 
 Неявно для пользователя `AqualityServices` предоставляет `Browser` посредством обращения к фабрике браузеров. В решение существуют следующие реализации фабрик:
 
-- [LocalBrowserFactory](./src/main/java/aquality/selenium/browser/LocalBrowserFactory.java) - для создания браузера в случае использования параметра `isRemote=false`
-- [RemoteBrowserFactory](./src/main/java/aquality/selenium/browser/RemoteBrowserFactory.java) - для создания браузера в случае использования параметра `isRemote=true`
+- [LocalBrowserFactory](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/main/java/aquality/selenium/browser/LocalBrowserFactory.java) - для создания браузера в случае использования параметра `isRemote=false`
+- [RemoteBrowserFactory](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/main/java/aquality/selenium/browser/RemoteBrowserFactory.java) - для создания браузера в случае использования параметра `isRemote=true`
 
 Каждая реализация фабрики реализует интерфейс `IBrowserFactory` с единственным методом `Browser` `getBrowser()`. Это предоставляет возможность реализовать свою фабрику.
 Чтобы `getBrowser()` возвращал `Browser`, созданный вашей реализацией фабрики, необходимо до первого вызова `getBrowser()` установить в `AqualityServices` свою реализацию фабрики, 
 используя метод `setFactory(IBrowserFactory browserFactory)`. 
-Примеры использования собственной фабрики можно рассмотреть здесь [BrowserFactoryTests](./src/test/java/tests/usecases/BrowserFactoryTests.java)
+Примеры использования собственной фабрики можно рассмотреть здесь [BrowserFactoryTests](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/test/java/tests/usecases/BrowserFactoryTests.java)
 
 Если по каким либо причинам вы решите отказаться от использования фабрик, у вас остается возможность создать экземпляр `Browser` самостоятельно и в дальнейшем установить его в `AqualityServices.setBrowser(Browser browser)`. 
 Класс Browser содержит публичный конструктор со следующей сигнатурой `Browser(RemoteWebDriver remoteWebDriver)`. Остальные необходимые сервисы получаются из DI контейнера. К примеру, вы можете создать свою реализацию `IConfiguration` - но при этом вам по прежнему доступно использовать уже имеющуюся реализацию Configuration, наследоваться от неё, использовать имеющиеся реализации `IDriverSettings`, `ITimeoutConfiguration` и т.д.
@@ -198,9 +199,9 @@ Browser browser = AqualityServices.getBrowser()
 #### 3.4. DRIVER CAPABILITIES
 
 В процессе создания Browser и в частности WebDriver используются реализации интерфейса `IDriverSettings`. Реализация включает метод getCapabilities, которые впоследствии устанавливаются в WebDriver при его инициализации. 
-Если вы пользуетесь `BrowserFactory` по умолчанию, список capabilities будет сформирован на основании информации в [settings.json](./src/main/resources/settings.json) файле.
+Если вы пользуетесь `BrowserFactory` по умолчанию, список capabilities будет сформирован на основании информации в [settings.json](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/main/resources/settings.json) файле.
 
-Пример с использованием пользовательских capabilities представлен зедсь [testShouldBePossibleToSetFactory](./src/test/java/tests/usecases/BrowserFactoryTests.java).
+Пример с использованием пользовательских capabilities представлен зедсь [testShouldBePossibleToSetFactory](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/test/java/tests/usecases/BrowserFactoryTests.java).
 
 
 
@@ -208,7 +209,7 @@ Browser browser = AqualityServices.getBrowser()
 
 Не редким случаем является необходимость скачивать файлы в браузере и впоследствии производить с ними работу. Чтобы получить текущую директорию для загрузки можно воспользоваться методом `getDownloadDirectory()` экземпляра `Browser`.
 
-Для поддержания этой функциональности интерфейс `IDriverSettings` обязывает реализовать метод String getDownloadDir(). Если вы используете одну из уже реализованных BrowserFactory, то директорию для загрузки файлов необходимо указать в файле [settings.json](./src/main/resources/settings.json).
+Для поддержания этой функциональности интерфейс `IDriverSettings` обязывает реализовать метод String getDownloadDir(). Если вы используете одну из уже реализованных BrowserFactory, то директорию для загрузки файлов необходимо указать в файле [settings.json](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/main/resources/settings.json).
 Например: 
 
 ```
@@ -219,9 +220,9 @@ Browser browser = AqualityServices.getBrowser()
 
 Обратите внимание, что ключ download.default\_directory отличается для разных браузеров. Изучить какие ключи актуальны для каких браузеров можно в соответствующих  классах
 
-[ChromeSettings.java](./src/main/java/aquality/selenium/configuration/driversettings/ChromeSettings.java)
+[ChromeSettings.java](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/main/java/aquality/selenium/configuration/driversettings/ChromeSettings.java)
 
-[FirefoxSettings.java](./src/main/java/aquality/selenium/configuration/driversettings/FirefoxSettings.java)
+[FirefoxSettings.java](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/main/java/aquality/selenium/configuration/driversettings/FirefoxSettings.java)
 
 В настоящее время решение поддерживает загрузку файлов только в браузерах Chrome, Firefox, Safari.
 
@@ -233,7 +234,7 @@ Browser browser = AqualityServices.getBrowser()
 AqualityServices.getBrowser().handleAlert(AlertActions.ACCEPT);
 ```
 
-Больше примеров использования можно найти здесь [AlertTests.java](./src/test/java/tests/integration/AlertTests.java).
+Больше примеров использования можно найти здесь [AlertTests.java](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/test/java/tests/integration/AlertTests.java).
 
 #### 3.7. SCREENSHOTS
 
@@ -242,7 +243,7 @@ AqualityServices.getBrowser().handleAlert(AlertActions.ACCEPT);
 AqualityServices.getBrowser().getScreenshot()
 ```
 
-Более подробный пример использования смотрите в тесте [testShouldBePossibleToMakeScreenshot](./src/test/java/tests/integration/BrowserTests.java)
+Более подробный пример использования смотрите в тесте [testShouldBePossibleToMakeScreenshot](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/test/java/tests/integration/BrowserTests.java)
 
 ### **4. ELEMENTS**
 
@@ -250,7 +251,7 @@ AqualityServices.getBrowser().getScreenshot()
 
 #### 4.1. ELEMENT FACTORY
 
-Решение включает класс [ElementFactory](./src/main/java/aquality/selenium/elements/ElementFactory.java), который отвечает за создание элемента необходимого типа. Ниже приводится пример получения ITextBox:
+Решение включает класс [ElementFactory](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/main/java/aquality/selenium/elements/ElementFactory.java), который отвечает за создание элемента необходимого типа. Ниже приводится пример получения ITextBox:
 
 ```
 IElementFactory elementFactory = AqualityServices.getElementFactory();
@@ -261,7 +262,7 @@ ITextBox txbUsername = elementFactory.getTextBox(By.id("username"), "Username");
 
 #### 4.2. CUSTOM ELEMENTS
 
-Пользователь имеет возможность создать свой элемент или расширить имеющийся по умолчанию. Для этих целей `ElementFactory` предоставляет метод `<T extends IElement> T getCustomElement`. Достаточно или реализовать `IElement` интерфейс или расширить имеющийся класс элемента. С примером расширения и последующего использования можно ознакомиться в классе [CustomElementTests](./src/test/java/tests/usecases/CustomElementTests.java).
+Пользователь имеет возможность создать свой элемент или расширить имеющийся по умолчанию. Для этих целей `ElementFactory` предоставляет метод `<T extends IElement> T getCustomElement`. Достаточно или реализовать `IElement` интерфейс или расширить имеющийся класс элемента. С примером расширения и последующего использования можно ознакомиться в классе [CustomElementTests](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/test/java/tests/usecases/CustomElementTests.java).
 
 #### 4.3. LIST OF ELEMENTS
 
@@ -271,7 +272,7 @@ ITextBox txbUsername = elementFactory.getTextBox(By.id("username"), "Username");
 List<ICheckBox> checkBoxes = elementFactory.findElements(By.xpath(checkboxLocator), ElementType.CHECKBOX);
 ```
 
-С другими примерами работы с `ElementFactory` и элементами можно здесь [ElementTests.java](./src/test/java/tests/integration/ElementTests.java).
+С другими примерами работы с `ElementFactory` и элементами можно здесь [ElementTests.java](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/test/java/tests/integration/ElementTests.java).
 
 
 #### 4.4. STATES OF ELEMENTS
@@ -285,17 +286,17 @@ elementFactory.getLink(By.id("redirect"), "Link", ElementState.DISPLAYED);
 ```
 
 При работе с элементами частой является ситуация проверки состояния элемента или ожидание желаемого состояния.
-Данная функциональность реализуется посредством класса [ElementStateProvider](./src/main/java/aquality/selenium/elements/ElementStateProvider.java)
+Данная функциональность реализуется посредством класса [ElementStateProvider](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/main/java/aquality/selenium/elements/ElementStateProvider.java)
 Доступ к экземпляру этого класса можно получить посредством вызова метода `state()` у элемента:
 ```
 getTxbInput().state().waitForEnabled();
 getTxbInput().state().isDisplayed();
 ```
-Больше примеров можно увидеть в классе [ElementStateTests](./src/test/java/tests/integration/ElementStateTests.java).
+Больше примеров можно увидеть в классе [ElementStateTests](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/test/java/tests/integration/ElementStateTests.java).
 
 ### **5. FORMS**
 
-Основное назначение решения  - помощь в автоматизации тестирования Web приложений. Существует практика автоматизации с использованием подхода [Page Objects](https://github.com/SeleniumHQ/selenium/wiki/PageObjects). Для поддержания и расширения данного подхода решение предлагает к использованию класс [Form](./src/main/java/aquality/selenium/forms/Form.java), который может служить родительским классом для всех описываемых страниц и форм приложения. Пример использования:
+Основное назначение решения  - помощь в автоматизации тестирования Web приложений. Существует практика автоматизации с использованием подхода [Page Objects](https://www.selenium.dev/documentation/test_practices/encouraged/page_object_models/). Для поддержания и расширения данного подхода решение предлагает к использованию класс [Form](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/main/java/aquality/selenium/forms/Form.java), который может служить родительским классом для всех описываемых страниц и форм приложения. Пример использования:
 ```
 public class SliderForm extends Form {
     public SliderForm() {
@@ -303,9 +304,9 @@ public class SliderForm extends Form {
     }
 }
 ```
-Здесь id = &quot;slider\_row&quot; устанавливает локатор, который будет использован при проверке открытия страницы/формы, используя метод `isFormDisplayed()` класса [Form](./src/main/java/aquality/selenium/forms/Form.java).
+Здесь id = &quot;slider\_row&quot; устанавливает локатор, который будет использован при проверке открытия страницы/формы, используя метод `isFormDisplayed()` класса [Form](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/main/java/aquality/selenium/forms/Form.java).
 
-Пример теста с использованием Page Objects здесь [ShoppingCartTest.java](./src/test/java/tests/usecases/ShoppingCartTest.java).
+Пример теста с использованием Page Objects здесь [ShoppingCartTest.java](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/test/java/tests/usecases/ShoppingCartTest.java).
 
 
 ### **6. JAVASCRIPT EXECUTION**
@@ -316,7 +317,7 @@ browser.executeScript(final String script, Object... arguments).
 ```
 
 Решение содержит достаточное количество наиболее используемых скриптов при выполнении автоматизации тестирования. Список скриптов представлен перечислением JavaScript. Сами скрипты расположены в директории ресурсов /src/main/resources/js.
-Примеры использования метода имеются в классе [BrowserTests](./src/test/java/tests/integration/BrowserTests.java).
+Примеры использования метода имеются в классе [BrowserTests](https://github.com/aquality-automation/aquality-selenium-java/tree/master/src/test/java/tests/integration/BrowserTests.java).
 
 Также существует перегрузка для передачи файла с JavaScript.
 
