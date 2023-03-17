@@ -13,3 +13,12 @@ Geolocation override is demonstrated in the OverrideGeolocationTest class.
 ![image](https://user-images.githubusercontent.com/110230000/225858224-0aefde48-8905-4f8e-baf6-8b8311719837.png)
 
 In the overrideGeolocationTest test, using the setGeolocationOverride() method, a new geolocation is set (LAT_FOR_OVERRIDE, LNG_FOR_OVERRIDE coordinates) and checks that the coordinates have been changed. Next, the geolocation is reset using the clearGeolocationOverride() method to the default value and it is checked that the coordinate values have returned to their original values.
+## Device Emulation
+Using the DevTools commands, it is possible to emulate various devices by overriding the screen size (width, height), device type (desktop or mobile) and orientation (portrait or landscape). In Aquality Selenium, work with this functionality is carried out using the following methods:
+
+void setDeviceMetricsOverride(Integer width, Integer height, Number deviceScaleFactor, Boolean mobile, Optional<String> screenOrientationType, Optional<Integer> screenOrientationAngle) - sets the width, height, scale, device type, orientation type, and angle at which the device is located;
+void setDeviceMetricsOverride(Integer width, Integer height, Number deviceScaleFactor, Boolean mobile) - overloaded version of the previous method with default values for screenOrientationType and screenOrientationAngle;
+void setDeviceMetricsOverride(Map<String, Object> params) - in this method, the device is configured using the Map<String, Object> params object, where the key is the name of the parameter (for example, the screen width), the value is the value of this parameter. These parameters are directly used in DevTools method Emulation.setDeviceMetricsOverride;
+void clearDeviceMetricsOverride() - resets overridden device metrics.
+The DeviceEmulationTest test class demonstrates how these methods work.
+![image](https://user-images.githubusercontent.com/110230000/225859345-e74a890b-d165-4bb4-821b-4a4d5c2a0ff4.png)
