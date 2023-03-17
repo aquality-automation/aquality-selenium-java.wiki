@@ -371,3 +371,5 @@ All class methods wait for the condition to be met, but return values and handle
 1. ```waitForTrue``` - throws an exception if the condition is not met, returns nothing.
 2. ```boolean waitFor``` - returns true if the condition is fulfilled or false otherwise. Method does not throw any exception.
 3. ```<T> T waitFor``` - uses the WebDriver's wait, returns a T object or an exception if the condition is not met.
+
+### ** 9. [Selenium 4 support](https://github.com/aquality-automation/aquality-selenium-java/wiki/Supported-Selenium-4-features.)
