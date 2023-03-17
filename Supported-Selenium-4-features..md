@@ -1,6 +1,19 @@
 One of the main innovations of Selenium 4 is support for the Chrome DevTools Protocol (CDP), which allows to simulate the work of the browser Developer Tools (for example, slowing down the Internet connection, getting logs from the browser console, etc.). These tools can greatly simplify test development and allow you to test previously inaccessible or hard-to-reach functionality of a web application. In Aqality Selenium, Selenium 4 DevTools functionality is implemented in the following classes: [DevToolsHandling](https://github.com/aquality-automation/aquality-selenium-java/blob/master/src/main/java/aquality/selenium/browser/devtools/DevToolsHandling.java), [EmulationHandling](https://github.com/aquality-automation/aquality-selenium-java/blob/master/src/main/java/aquality/selenium/browser/devtools/EmulationHandling.java), [JavaScriptHandling](https://github.com/aquality-automation/aquality-selenium-java/blob/master/src/main/java/aquality/selenium/browser/devtools/JavaScriptHandling.java), [NetworkHandling](https://github.com/aquality-automation/aquality-selenium-java/blob/master/src/main/java/aquality/selenium/browser/devtools/NetworkHandling.java).
 
 # CDP Emulation Domain
+## Common emulation commands
+The test class EmulationTests demonstrates several common emulation commands that are not related by the common functionality.
+### browserCanEmulateTest
+The browserCanEmulateTest test demonstrates the canEmulate() method, which checks whether the current browser supports device emulation.
+![image](https://user-images.githubusercontent.com/110230000/225859835-24161262-83b8-4183-82e5-bfd9c2f4bb7f.png)
+### setScriptExecutionDisabledAndEnableAgainTest
+The setScriptExecutionDisabledAndEnableAgainTest demonstrates the ability to disable and enable browser-side javascript execution using the following methods:
+
+void setScriptExecutionDisabled(boolean value) - enables (value = false) and disables (value = true) javascript execution in the browser;
+void setScriptExecutionDisabled() - disables javascript execution in the browser.
+This test uses a web page containing buttons that trigger various Alerts using javascscript. After calling the setScriptExecutionDisabled() method, Alert will not appear when the button is clicked (a NoAlertPresentException is thrown). Next, the JS execution is activated using setScriptExecutionDisabled(true) and now Alert will be called when the button is clicked.
+![image](https://user-images.githubusercontent.com/110230000/225859943-7171bc8c-7b2f-4911-96d4-5d461b6ea6f1.png)
+
 ## Geolocation emulation
 In Aquality Selenium, arbitrary geolocation is emulated using the following methods:
 
