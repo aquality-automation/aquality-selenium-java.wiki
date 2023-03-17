@@ -13,6 +13,16 @@ void setScriptExecutionDisabled(boolean value) - enables (value = false) and dis
 void setScriptExecutionDisabled() - disables javascript execution in the browser.
 This test uses a web page containing buttons that trigger various Alerts using javascscript. After calling the setScriptExecutionDisabled() method, Alert will not appear when the button is clicked (a NoAlertPresentException is thrown). Next, the JS execution is activated using setScriptExecutionDisabled(true) and now Alert will be called when the button is clicked.
 ![image](https://user-images.githubusercontent.com/110230000/225859943-7171bc8c-7b2f-4911-96d4-5d461b6ea6f1.png)
+### setEmulatedMediaTest
+Using DevTools, it is possible to override the mediaType property of the device that CSS media queries are oriented to when generating styles (one style for PCs, another for smartphones, third for TVs, etc.). Aquality Selenium works with this property using the following methods:
+
+void setEmulatedMedia(Optional<String> media, Optional<Map<String, String>> mediaFeatures) - sets the media type and properties to be emulated (such as screen sizes, aspect ratio, etc.). Empty media disables mediaType override;
+void setEmulatedMedia(String media, Map<String, String> mediaFeatures) - the method is similar to the previous one, only without the use of Optional;
+void setEmulatedMedia(Map<String, Object> params) - sets the mediaType emulation through parameters that are directly used in the DevTools command for the Emulation.setEmulatedMedia method;
+void disableEmulatedMediaOverride() - disables media type override.
+The setEmulatedMediaTest test demonstrates media type overriding.
+![image](https://user-images.githubusercontent.com/110230000/225860379-94183f92-a534-41d3-92a3-9aeb3fc37f9f.png)
+
 
 ## Geolocation emulation
 In Aquality Selenium, arbitrary geolocation is emulated using the following methods:
