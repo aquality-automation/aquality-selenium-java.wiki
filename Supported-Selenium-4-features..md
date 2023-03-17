@@ -9,7 +9,5 @@ void setGeolocationOverride(double latitude, double longitude, double accuracy) 
 void setGeolocationOverride(double latitude, double longitude) - a wrapper over the previous method, setting accuracy = 1. That is 100% geolocation accuracy.
 void clearGeolocationOverride() - resets the overridden geolocation set by the setGeolocationOverride() method.
 Geolocation override is demonstrated in the OverrideGeolocationTest class.
-
-
-
+![image](https://user-images.githubusercontent.com/110230000/225858224-0aefde48-8905-4f8e-baf6-8b8311719837.png)
 In the overrideGeolocationTest test, using the setGeolocationOverride() method, a new geolocation is set (LAT_FOR_OVERRIDE, LNG_FOR_OVERRIDE coordinates) and checks that the coordinates have been changed. Next, the geolocation is reset using the clearGeolocationOverride() method to the default value and it is checked that the coordinate values have returned to their original values.
