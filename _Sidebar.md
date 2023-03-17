@@ -5,5 +5,6 @@
     * [CDP Emulation Domain](https://github.com/aquality-automation/aquality-selenium-java/wiki/CDP-Emulation-Domain)
     * [CDP Network Domain](https://github.com/aquality-automation/aquality-selenium-java/wiki/CDP-Network-Domain)
     * [DevTools handling](https://github.com/aquality-automation/aquality-selenium-java/wiki/DevTools-handling)
+    * [JS handling]()
 
   * [IExplorer Settings](https://github.com/aquality-automation/aquality-selenium-java/wiki/IExplorer-Settings)
