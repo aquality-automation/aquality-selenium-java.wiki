@@ -55,3 +55,11 @@ void setDeviceMetricsOverride(Map<String, Object> params) - in this method, the 
 void clearDeviceMetricsOverride() - resets overridden device metrics.
 The DeviceEmulationTest test class demonstrates how these methods work.
 ![image](https://user-images.githubusercontent.com/110230000/225859345-e74a890b-d165-4bb4-821b-4a4d5c2a0ff4.png)
+In the setAndClearDeviceMetricsOverrideTest test, the setDeviceMetricsOverride() method is used to set the width, height, scale, and device type. Checks for all tests are carried out in the checkDeviceMetricsOverride(Runnable setAction) method.
+
+![image](https://user-images.githubusercontent.com/110230000/225861597-af0a8a1b-e108-4870-911c-4ecff4dd2f40.png)
+This method assert that the current screen height is different from the set height, then runs the setAction action to override the device metrics and checks that the screen height has been overridden. Then the overridden values are reset to default values using clearDeviceMetricsOverride() method and success of this action is checked.
+![image](https://user-images.githubusercontent.com/110230000/225861831-a7ffff2f-36b6-4b6e-9f2a-2994f239f3ed.png)
+In the setAndClearDeviceMetricsOverrideWithVersionSpecificParametersTest, device size override is performed using the generic <X> X sendCommand(Command<X> command) method of the DevToolsHandling class, which sends an arbitrary DevTools Command (class from org.openqa.selenium.devtools package) to the browser. In this case, an Emulation.setDeviceMetricsOverride() command is sent, the result of which is similar to the actions performed in the previous test.
+![image](https://user-images.githubusercontent.com/110230000/225861895-9e2e80e1-2844-4058-9e45-96390909890d.png)
+In the setAndClearDeviceMetricsOverrideWithParametersMapTest the device dimensions are overridden using the setDeviceMetricsOverride(Map<String, Object> params) method, where width, height, scale, device type and orientation are overridden as in the previous test. 
