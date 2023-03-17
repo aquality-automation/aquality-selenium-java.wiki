@@ -13,6 +13,16 @@ void setScriptExecutionDisabled(boolean value) - enables (value = false) and dis
 void setScriptExecutionDisabled() - disables javascript execution in the browser.
 This test uses a web page containing buttons that trigger various Alerts using javascscript. After calling the setScriptExecutionDisabled() method, Alert will not appear when the button is clicked (a NoAlertPresentException is thrown). Next, the JS execution is activated using setScriptExecutionDisabled(true) and now Alert will be called when the button is clicked.
 ![image](https://user-images.githubusercontent.com/110230000/225859943-7171bc8c-7b2f-4911-96d4-5d461b6ea6f1.png)
+
+### setScriptExecutionDisabledAndEnableAgainTest
+The setScriptExecutionDisabledAndEnableAgainTest test demonstrates the ability to enable/disable emulation of touch actions (like on smartphones), which is implemented using the following methods:
+
+void setTouchEmulationEnabled(boolean enabled, Optional<Integer> maxTouchPoints) - enables and disables touch emulation, and also sets the maximum number of simultaneous touch points (by default maxTouchPoints = 1);
+void setTouchEmulationEnabled(boolean enabled) - similar to the previous method in functionality, maxTouchPoints value is set to 1;
+void setTouchEmulationEnabled() - can only enable touch emulation.
+In this test, firstly it checks that touches are disabled (tests are run on a PC). Next, the setTouchEmulationEnabled() and setTouchEmulationEnabled(false) methods are called in sequence to check that touches have been enabled and then disabled.
+![image](https://user-images.githubusercontent.com/110230000/225860872-e208ede3-fe07-4372-88b7-5fefaf9dea36.png)
+
 ### setEmulatedMediaTest
 Using DevTools, it is possible to override the mediaType property of the device that CSS media queries are oriented to when generating styles (one style for PCs, another for smartphones, third for TVs, etc.). Aquality Selenium works with this property using the following methods:
 
